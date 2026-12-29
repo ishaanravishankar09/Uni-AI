@@ -1149,7 +1149,8 @@ body .studioTitle h1{font:400 clamp(44px,6.1vw,93px)/1.1 Archive,Georgia,serif;l
 @media(max-width:820px){.binder .bookCover{padding:24px}.binder .slip{background:none;box-shadow:none;padding:0}.binder .sheet{margin-top:74px}.binder .turnFoot a{padding:11px}.binder .indices a{min-width:0}.binder .paper{min-height:380px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html:root{--serif:Satoshi,Arial,sans-serif}
-body :is(h1,h2,h3,h4,h5,.bookEdge,.studioTitle h1 em,.binder figcaption,.opening h1,.rankrow .num,#navigation a,#hamb,.volume .dust strong,.dust .etchLabel,.brand,.binder .paper h2,.binder .bookCover h1,.library .card-link h3,.kept .pick h3,.studio .feedback-heading h2,#volumes h2,#volumes .dust strong,#volumes .etchLabel){
+.opening{--serif:Archive,Georgia,serif}
+body :is(h1:not(.opening h1),h2,h3,h4,h5,.bookEdge,.studioTitle h1 em,.binder figcaption,.rankrow .num,#navigation a,#hamb,.volume .dust strong,.dust .etchLabel,.brand,.binder .paper h2,.binder .bookCover h1,.library .card-link h3,.kept .pick h3,.studio .feedback-heading h2,#volumes h2,#volumes .dust strong,#volumes .etchLabel){
  font-family:Satoshi,Arial,sans-serif!important;font-style:normal!important;letter-spacing:-.025em!important;font-weight:500}
 .studioTitle h1 em{color:inherit}
 #volumes .dust .imprint{visibility:hidden;height:0}
@@ -1158,9 +1159,6 @@ body :is(h1,h2,h3,h4,h5,.bookEdge,.studioTitle h1 em,.binder figcaption,.opening
 #volumes .shelf .volume:not(:hover) svg{translate:none}
 #volumes .dust .etchLabel{font-size:clamp(12px,1vw,18px)}
 #volumes .dust:before{inset:31% 11% 18% 14%}
-body .opening h1{font-size:min(7vw,10.5svh,122px);line-height:1.15}
-body .opening h1 i{font-family:inherit;font-style:normal;animation:none}
-@media(max-width:700px){body .opening h1{font-size:min(13vw,9.2svh)}}
 body .launchpad{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;gap:0 32px}
 body .launchpad a{border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #ffffff33;background:none;padding:0 12px;min-height:62px;transition:padding .3s}
 body .launchpad a:hover{padding-left:20px;box-shadow:none;transform:none}
@@ -1168,10 +1166,6 @@ body .launchpad a:after{opacity:0;background:linear-gradient(90deg,#ffffff11,tra
 body .launchpad a:hover:after{opacity:1}
 @media(max-width:570px){body .launchpad{gap:0 8px}body .launchpad a{padding:0 4px}}
 @media(max-width:360px){body .launchpad{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
-.cover .opening{animation:introScroll linear both;animation-timeline:view();animation-range:exit 0% exit 90%}
-@keyframes introScroll{to{transform:translateY(10svh) scale(1.13)}}
-}}
 body .binder .turnFoot .flip{letter-spacing:0}
 body .binder .paper .tasks input{width:20px;height:20px}
 body #volumes .volume .bookEdge{letter-spacing:0!important}
@@ -1186,6 +1180,13 @@ body .studio .workbench .writer .paper #draft{color:#eeeeee;font:400 18px/1.7 Sa
 body .library .card-end{font-variant-numeric:tabular-nums}
 body .binder .sheet .paper .links a{overflow-wrap:anywhere}
 @media(max-width:940px){body .studio .workbench .advice{border-left:0;padding-inline:0}}
+
+.opening h1,#content #volumes h2{font:400 min(6.9vw,10.5svh,130px)/1.1 Archive,Georgia,serif!important;letter-spacing:-.045em!important;margin:0;white-space:nowrap;color:#f7f8fb}
+#content #volumes h2{width:max-content;max-width:100%;margin:auto;padding:0}
+#volumes h2 .phrase{display:inline;font-size:1em}
+#volumes h2.entered i{animation:charIn .92s var(--ease) calc(var(--n)*.033s) backwards}
+.phrase:last-child i{background:linear-gradient(172deg,#fff 22%,#cfd6e3 44%,#9da8ba 55%,#f8faff 74%,#b9c3d4 96%);background-clip:text;-webkit-text-fill-color:transparent}
+@media(max-width:700px){.opening h1,#content #volumes h2{font-size:min(13vw,10svh)!important}}
 </style></head><body><a href="#content" class="skip">Skip to content</a><header id="mast"></header><main id="content" tabindex="-1"></main><footer id="foot"></footer><div id="toast" role="status"></div><!-- Playfair Display license
 Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display"
 
@@ -1849,6 +1850,21 @@ function streamBooks(){
  return ()=>{cancelAnimationFrame(frame);io.disconnect();window.removeEventListener('resize',resize)}
 }
 function landing(){
+ const title=$('#volumes h2'),letters=[...title.querySelectorAll('i')]
+ if(!reduced.matches){
+ const observer=new IntersectionObserver(entries=>{
+ if(entries[0].isIntersecting){title.classList.add('entered');observer.disconnect()}
+ })
+ observer.observe(title)
+ title.onpointermove=e=>{
+ if(e.pointerType==='touch')return
+ const values=letters.map(l=>{const a=l.getBoundingClientRect();return Math.max(0,1-Math.hypot(e.clientX-a.left-a.width/2,e.clientY-a.top-a.height/2)/Math.min(144,innerWidth*.16))**2})
+ letters.forEach((l,i)=>l.style.setProperty('--inkrise',values[i]))
+ }
+ title.onpointerleave=()=>letters.forEach(l=>l.style.removeProperty('--inkrise'))
+ title.stopWatch=()=>observer.disconnect()
+ }
+
  const cover=$('.cover'),h=$('.opening h1'),glyphs=[...h.querySelectorAll('i')],stop=streamBooks()
  let raf=0
  const clear=()=>glyphs.forEach(l=>l.style.removeProperty('--inkrise'))
@@ -1864,7 +1880,7 @@ function landing(){
  glyphs.forEach((l,i)=>l.style.setProperty('--inkrise',points[i]))
  })
  }
- teardown=()=>{cancelAnimationFrame(raf);stop()}
+ teardown=()=>{cancelAnimationFrame(raf);title.stopWatch?.();stop()}
 }
 const headerLogo=emblem
 function openingLogo(){
@@ -2134,7 +2150,7 @@ function home(){
  <a href="#rank" class="opening" aria-label="Find your dream uni"><canvas id="heroMark" aria-hidden="true"></canvas><h1><span class="phrase"><i style="--n:0">F</i><i style="--n:1">i</i><i style="--n:2">n</i><i style="--n:3">d</i><i style="--n:4">&nbsp;</i><i style="--n:5">y</i><i style="--n:6">o</i><i style="--n:7">u</i><i style="--n:8">r</i><i style="--n:9">&nbsp;</i></span><span class="phrase"><i style="--n:7">d</i><i style="--n:8">r</i><i style="--n:9">e</i><i style="--n:10">a</i><i style="--n:11">m</i><i style="--n:12">&nbsp;</i><i style="--n:13">u</i><i style="--n:14">n</i><i style="--n:15">i</i></span></h1></a>
   </section>
 
- <section id="volumes"><h2>Where next?</h2>
+ <section id="volumes"><h2 aria-label="Where next?"><span class="phrase"><i style="--n:0">W</i><i style="--n:1">h</i><i style="--n:2">e</i><i style="--n:3">r</i><i style="--n:4">e</i><i style="--n:5">&nbsp;</i></span><span class="phrase"><i style="--n:6">n</i><i style="--n:7">e</i><i style="--n:8">x</i><i style="--n:9">t</i><i style="--n:10">?</i></span></h2>
   <div class="shelf">${destinations.map((d,i)=>`<a href="#rank?d=${volumes[i]}" class="volume" draggable="false" style="--cover:${['#25303d','#202839','#2b2e37','#1e2630','#283441','#252934','#1d2c39','#2d333b'][i]}"><span aria-hidden="true" class="imprint"></span><strong>${d}</strong>${landmark(i).replace(/(id="|url\(#|href="#)(building|cuts|stone|diag|gleam|net)\b/g,(_,p,id)=>p+id+'_'+i)}<span class="etchLabel">${places[i][0]}</span></a>`).join('')}</div>
  <a class="ruleLink" href="#rank">Browse all ${countries.length} destinations</a></section>
  ${launchpad()}</div>`
