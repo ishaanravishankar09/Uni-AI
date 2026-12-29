@@ -2606,7 +2606,8 @@ function guideView(list,q){
 function updateDeckInfo(root,c,active,count){
  root.querySelector('.deckInfo').textContent=[c.city,c.country].filter((n,k,a)=>n&&a.indexOf(n)===k).join(', ')
  root.querySelector('.deckCount').textContent=`${active+1} / ${count}`
- root.querySelector('.deckScope').textContent=[filters.d,filters.s].filter(Boolean).join(' / ')
+ const scope=root.querySelector('.deckScope')
+ scope.innerHTML=filters.d?'<a href="#volumes">← Destinations</a>'+ (filters.s?' / '+esc(filters.s):''):esc(filters.s)
  root.querySelector('.deckBookmark').innerHTML=bookmark(c)
 }
 
@@ -2801,7 +2802,7 @@ function home(){
   </section>
 
  <section id="volumes"><h2 aria-label="Where next?"><span class="phrase"><i style="--n:0">W</i><i style="--n:1">h</i><i style="--n:2">e</i><i style="--n:3">r</i><i style="--n:4">e</i><i style="--n:5">&nbsp;</i></span><span class="phrase"><i style="--n:6">n</i><i style="--n:7">e</i><i style="--n:8">x</i><i style="--n:9">t</i><i style="--n:10">?</i></span></h2>
-  <div class="shelf">${destinations.map((d,i)=>`<a href="#rank?d=${volumes[i]}" class="volume" draggable="false" style="--cover:${['#25303d','#202839','#2b2e37','#1e2630','#283441','#252934','#1d2c39','#2d333b'][i]}">${coverPoster(d,i)}</a>`).join('')}</div>
+  <div class="shelf">${destinations.map((d,i)=>`<a href="${routeUrl('colleges',{d})}" class="volume" draggable="false" style="--cover:${['#25303d','#202839','#2b2e37','#1e2630','#283441','#252934','#1d2c39','#2d333b'][i]}">${coverPoster(d,i)}</a>`).join('')}</div>
  <a class="ruleLink" href="#rank">Browse all ${countries.length} destinations</a></section>
  ${launchpad()}</div>`
 }
@@ -2980,7 +2981,7 @@ function render(){
  });
  if(page==="essay")initEditor();
  if(previousView!==undefined)body.focus({preventScroll:true});
- window.scrollTo({top:location.hash==="#volumes"?document.getElementById("volumes").offsetTop:history.state?.y||0,behavior:"instant"});
+ if(page==="home")document.body.classList.add("film");window.scrollTo({top:location.hash==="#volumes"?document.getElementById("volumes").offsetTop:history.state?.y||0,behavior:"instant"});
  previousView=page;
  mountScene();openingLogo();
  if(page==='college'){
