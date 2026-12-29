@@ -2041,6 +2041,10 @@ function mercury(canvas,rolling,snapshot){
  amp=Math.min(1,amp+.18)
  }
  function draw(ms){
+ if(ms&&canvas.id==='heroMark'&&(document.hidden||canvas.getBoundingClientRect().bottom<0||ms-prev<16)){
+ if(!paused&&rolling())raf=requestAnimationFrame(draw)
+ return
+ }
  t+=Math.min(45,ms-prev)*.00056;prev=ms
  x+=(tx-x)*.062;y+=(ty-y)*.062;amp*=.955
  gl.uniform1f(time,t);gl.uniform2f(mouse,x,y);gl.uniform1f(impact,amp)
@@ -2613,10 +2617,9 @@ function updateDeckInfo(root,c,active,count){
 
 function openPoster(e){
  const card=e.target.closest('a.volume')
- if(!card||reduced.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
- e.preventDefault()
- if($('.posterTransition'))return
- const r=card.getBoundingClientRect(),target=card.hash,start=location.hash
+ if(!card||reduced.matches||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!e.detail)return
+ $('.posterTransition')?.remove()
+ const r=card.getBoundingClientRect()
  const backdrop=document.createElement('div'),poster=card.querySelector('.dust').cloneNode(true)
  backdrop.className='posterTransition';backdrop.ariaHidden='true'
  backdrop.append(poster);poster.classList.add('flyingBook')
@@ -2628,21 +2631,13 @@ function openPoster(e){
  const move=`translate3d(${innerWidth/2-r.left-w/2}px,${innerHeight/2-r.top-h/2}px,0)`
  const cover=Math.max(innerWidth/w,innerHeight/h)*1.15
  const stationary=`${move} scale(${Math.min(1.32,innerHeight/h*.9)})`
- const ease='cubic-bezier(.26,.78,.24,1)'
- const fade=backdrop.animate([{backgroundColor:'rgba(8,8,8,0)'},{backgroundColor:'#080808'}],{duration:430,fill:'forwards'})
- const pull=poster.animate([{transform:'scale(1)'},{transform:stationary}],{duration:470,easing:ease,fill:'forwards'})
- pull.onfinish=()=>{
- if(location.hash!==start){backdrop.remove();return}
- const full=poster.animate([{transform:stationary},{transform:`${move} scale(${cover})`}],{duration:610,easing:'cubic-bezier(.5,0,.23,1)',fill:'forwards'})
- for(const el of poster.querySelectorAll('strong,span'))el.animate({opacity:[1,0]},{duration:300,fill:'forwards'})
- full.onfinish=()=>{
- if(location.hash===start)location.hash=target
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
- const out=backdrop.animate([{opacity:1},{opacity:0}],{duration:470,fill:'forwards',easing:'ease-out'})
- out.onfinish=()=>backdrop.remove()
- }))
- }
- }
+ backdrop.style.pointerEvents='none'
+ const cleanup=()=>backdrop.remove()
+ setTimeout(cleanup,1350)
+ const fade=backdrop.animate([{backgroundColor:'#08080800',opacity:1},{backgroundColor:'#080808',opacity:1,offset:.38},{backgroundColor:'#080808',opacity:1,offset:.66},{backgroundColor:'#080808',opacity:0}],{duration:1130,fill:'forwards',easing:'linear'})
+ fade.onfinish=cleanup
+ poster.animate([{transform:'rotate(-2deg)',easing:'cubic-bezier(.22,.75,.3,1)'},{transform:stationary,offset:.42,easing:'cubic-bezier(.45,0,.18,1)'},{transform:move+' scale('+Math.min(8,cover)+')'}],{duration:1050,fill:'forwards'})
+ for(const el of poster.querySelectorAll('strong,span'))el.animate({opacity:[1,0]},{delay:400,duration:285,fill:'forwards'})
 }
 function glideHome(){
  if(reduced.matches)return ()=>{}
