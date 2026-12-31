@@ -1938,6 +1938,45 @@ dialog.chooser26{width:min(92vw,575px);max-height:80svh;margin:auto;padding:16px
 @media(max-width:920px){.studio26 .notebook25{padding:16px}.studio26.writing25:not(.focus25) .workspace25{grid-template-columns:1.17fr 1fr;gap:26px}}
 @media(max-width:760px){.studio26 .workspace25{display:block}.studio26 .talk25{padding:0 5px}.studio26 #draft{height:196px;font-size:17px}.studio26 .notebook25 .bar25{gap:1px}.studio26 .notebook25{padding:14px}.studio26 .notebook25 .bar25 button:not(#review){padding-inline:4px}.studio26 .notebook25 #review{font-size:14px;padding-inline:14px}.cue26{grid-template-columns:1fr 98px}.cue26 input{font-size:14px}.studio26 #lens26{width:110px}.studio26 #pick26{font-size:13px}.studio26 .messages25{max-height:51svh}.studio26 .review26{padding-top:10px;margin-top:9px}.studio26 .talk25{scroll-margin-top:90px}.studio26 #draft:focus{scroll-margin-top:80px}}
 
+html body #content .cinema #volumes{background:transparent}
+html body #content .cinema .cover .opening{transform-origin:center}
+html body #content .studio27:not(.writing25,.active25){padding:clamp(72px,calc(43svh - 182px),340px) 0 58px}
+html body #content .studio27:not(.writing25,.active25) h1{font-size:clamp(52px,8.6vw,112px);line-height:1.18}
+.studio27:not(.active25,.writing25) .studioHead25{margin-bottom:clamp(25px,4.6svh,50px)!important}
+.studio27:not(.active25,.writing25) .talk25{padding:0}
+.studio27:not(.active25,.writing25) .context25,.studio27:not(.active25) .messages25{display:none}
+.studio27:not(.writing25) .workspace25{width:min(710px,91vw)}
+.studio27 #send25{margin:0;padding:18px 19px 14px;background:linear-gradient(138deg,#2c2c2ce6,#141414e6 63%,#1c1c1ce6);border-radius:27px;border:1px solid #ffffff32;box-shadow:0 17px 65px #0004,inset 0 1px #ffffff0c;transition:border-color .28s}
+.studio27 #send25:focus-within{border-color:#ffffff73}
+.studio27.active25 #send25{margin-top:18px}
+.studio27 #send25 #line25{font-size:1.125rem;min-height:68px;line-height:1.45;padding:3px 6px}
+.studio27 #send25 #line25::placeholder{color:#b3b3b3}
+.studio27 #send25 .bar25{gap:7px}
+.studio27 #send25 :is(#open26,#pick26,#more27){border-radius:40px;margin:0;white-space:nowrap;color:#dfdfdf;letter-spacing:-.02em;padding:8px 12px;gap:7px;min-height:39px;font-size:14px;background:#ffffff05;border:1px solid #ffffff20;max-width:50%}
+.studio27 #send25 #pick26{min-width:0;flex:0 1 auto}
+.studio27 #send25 #more27{border:none;letter-spacing:.1em;background:transparent;padding-inline:10px}
+.studio27 #send25 :is(#pick26,#open26,#more27):hover{background:#ffffff14;color:#fff}
+.studio27 #options27{border-top:1px solid #ffffff18;margin-top:14px;padding:12px 3px}
+.studio27 #options27 button{font-size:14px}
+.studio27 .notebook25{scroll-margin-top:calc(var(--head) + 10px)}
+.studio27.writing25 .context25{margin-bottom:12px}
+.studio27 .privacy25{font-size:13px;letter-spacing:0;color:#999;text-align:center}
+.studio27:not(.active25,.writing25) .privacy25{display:none}
+.studio27.writing25 #send25 #line25{font-size:16px}
+.studio27 .messages25{overflow-wrap:anywhere}
+@media(max-width:520px){
+.studio27 #send25{padding:15px 12px 12px;border-radius:21px}
+.studio27 #send25 #line25{font-size:16px}
+.studio27 #send25 .bar25{gap:3px}
+.studio27 #send25 :is(#open26,#pick26,#more27){padding-inline:9px}
+.studio27 #send25 #open26 svg{display:none}
+.studio27 #send25 #more27{padding-inline:5px}
+.studio27 #send25 #pick26{max-width:37%}
+.studio27 .talk25{padding:16px 0 0}
+.studio27.writing25 .notebook25{margin-bottom:22px}
+}
+@media(max-width:365px){.studio27 #send25 #pick26 svg{display:none}}
+
 </style><!-- Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -2644,13 +2683,13 @@ function streamBooks(){
  lens.style.setProperty('--ly',(e.clientY-r.top)*100/r.height+'%')
  }
  })
- let bookWidth=190,frame=0,step=0,span=0,offset=0,fly=0,held=null,hover=false,inside=false,visible=true,then=0,dragged=false,rest=0
+ let bookHeight=0,bookWidth=190,frame=0,step=0,span=0,offset=0,fly=0,held=null,hover=false,inside=false,visible=true,then=0,dragged=false,rest=0
  const wrap=(v,m)=>((v%m)+m)%m
- function resize(){span=row.clientWidth;bookWidth=cards[0].offsetWidth;step=Math.max(span*.155,bookWidth*1.002);paint()}
+ function resize(){span=row.clientWidth;bookHeight=cards[0].offsetHeight;bookWidth=cards[0].offsetWidth;step=Math.max(span*.155,bookWidth*1.002);paint()}
  function paint(){
  const fold=blend*blend*(3-2*blend)
  const gap=Math.max(72,Math.min(span*.145,bookWidth*.83,192))
- const height=cards[0].offsetHeight
+ const height=bookHeight
  const rise=Math.max(0,Math.min(row.clientHeight*.135,(row.clientHeight-height*.91)*.45))
  cards.forEach((el,i)=>{
  const d=wrap(i-offset+4,8)-4
@@ -3401,7 +3440,7 @@ function typeHeadline(showingIntro){
  let last=start
  function dive(now){
  if(!intro.isConnected||Math.abs(scrollY-last)>4)return
- const t=Math.min(1,(now-at)/1180),p=t*t*(3-2*t)
+ const t=Math.min(1,(now-at)/1040),p=t*t*t*(10+t*(-15+6*t))
  window.scrollTo({top:start+(goal-start)*p,behavior:'instant'});last=scrollY
  if(t<1)requestAnimationFrame(dive)
  }
@@ -3524,38 +3563,33 @@ function orbit26(){
  return `<div class="orbit26" aria-hidden="true"><div>${[0,1,2].map(n=>`<i style="--axis:${n*49-39}deg"><b></b></i>`).join('')}</div></div>`
 }
 function glideHome(){
- const cover=$('.cover'),hero=$('.opening'),mark=$('#heroMark'),title=$('.opening h1'),hint=$('.scrollHint'),room=$('#volumes'),shelf=$('.shelf'),headline=$('#volumes h2')
+ const cover=$('.cover'),hero=$('.opening'),title=$('.opening h1'),hint=$('.scrollHint'),room=$('#volumes'),shelf=$('.shelf'),headline=$('#volumes h2')
  if(reduced.matches)return ()=>{}
- // Keep the destination plane centred as the camera travels through the chrome.
- const clamp=x=>Math.max(0,Math.min(1,x))
- const range=(x,a,b)=>{let s=clamp((x-a)/(b-a));return s*s*(3-2*s)}
- let frame,old=-1
- const draw=()=>{
- frame=null
- const height=cover.offsetHeight,frac=clamp(-cover.getBoundingClientRect().top/height)
- if(old===frac&&frac===1)return
- old=frac
- const zoom=range(frac,.015,.72),enter=range(frac,.20,.8),settle=range(frac,.26,.97)
- hero.style.transformOrigin='50% '+(mark.offsetTop+mark.offsetHeight*.5)+'px'
- hero.style.transform=`translate3d(0,${frac*height*.96}px,0) scale(${Math.exp(zoom*1.85)})`
- hero.style.opacity=String(1-range(frac,.3,.66))
- title.style.opacity=String(1-range(frac,0,.245))
- hint.style.opacity=String(1-range(frac,0,.1))
- room.style.transform=frac>=1?'':`translateY(${-(1-frac)*height*range(frac,0,.26)}px)`
- room.style.clipPath=enter===1?'':`circle(${enter*80}vmax at 50% ${height*.48}px)`
- room.style.pointerEvents=frac<.6?'none':''
- room.style.opacity=String(range(frac,.19,.41))
- room.style.setProperty('--enter26',settle)
- headline.style.transform=`translateY(${(1-settle)*48}px) scale(${.9+.1*settle})`
- headline.style.opacity=String(range(frac,.5,.85))
- shelf.style.transform=`scale(${.47+.53*settle})`
+ const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+ let frame=0,last=-1
+ function draw(){
+ frame=0
+ const rect=cover.getBoundingClientRect()
+ const p=Math.min(1,Math.max(0,-rect.top/Math.max(1,rect.height)))
+ if(last===p)return
+ last=p
+ const leave=ease(p/.82),arrive=ease((p-.05)/.81)
+ hero.style.transform=`translate3d(0,${-leave*18}px,0) scale(${1-.09*leave})`
+ hero.style.opacity=1-.84*leave
+ title.style.opacity=1-ease((p-.31)/.47)
+ hint.style.opacity=1-ease(p/.19)
+ headline.style.transform=`translate3d(0,${(1-arrive)*-25}px,0)`
+ headline.style.opacity=.36+.64*ease(p/.5)
+ shelf.style.transform=`translate3d(0,${(1-arrive)*-44}px,0) scale(${.94+.06*arrive})`
+ shelf.style.opacity=.36+.64*arrive
  }
- function schedule(){if(frame==null)frame=requestAnimationFrame(draw)}
+ function queue(){if(!frame)frame=requestAnimationFrame(draw)}
  draw()
- window.addEventListener('scroll',schedule,{passive:true})
- window.addEventListener('resize',schedule)
- return ()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);cancelAnimationFrame(frame)}
+ window.addEventListener('scroll',queue,{passive:true})
+ window.addEventListener('resize',queue)
+ return ()=>{window.removeEventListener('scroll',queue);window.removeEventListener('resize',queue);cancelAnimationFrame(frame)}
 }
+
 function turnSheet(leaf,previous,current,forward){
  const turning=document.createElement('div'),copy=(forward?previous:current).cloneNode(true)
  turning.className='curl';turning.inert=true
@@ -4223,12 +4257,12 @@ function controls26({root,c,prompt,thread,key,draft,display,add,followUp,update}
  draft.addEventListener('input',refresh)
  bring.onclick=()=>{if(!draft.value&&old){draft.value=old.text;update();refresh();draft.focus()}}
  }
- $('#pick26').onclick=()=>choose26(school)
+ $('#pick26').onclick=()=>{options(false);choose26(school)}
  const custom=$('#custom26')
  if(custom){custom.value=drafts['custom'+key]||'';custom.oninput=()=>drafts['custom'+key]=custom.value}
  const review=$('#review')
  function check(focus){
- if(!wordsOf(draft.value).length){draft.focus();toast('Write or paste a few lines to review.');return}
+ if(!wordsOf(draft.value).length){display(true);draft.focus();toast('Write or paste a few lines to review.');return}
  display(true)
  const msg=focus==='Full review'?'Review my draft':'Check my '+focus.toLowerCase()
  const result=targeted26(draft.value,prompt(),c,focus,thread.version)
@@ -4254,15 +4288,20 @@ function controls26({root,c,prompt,thread,key,draft,display,add,followUp,update}
  }
  $('#ideas26').onclick=()=>{add({body:'Help me find a story.',me:true});const r=coach25('Find a story',c,draft.value,prompt(),thread.state);followUp(r,add(r),'Find a story');$('#line25').focus()}
  $('#ask26').onclick=()=>{if(!c?.items){const b=$('#ask26');b.dataset.pending='yes';choose26(school);$('.chooser26').addEventListener('close',()=>delete b.dataset.pending);return}add({body:'How do I apply?',me:true});add(coach25('Ask admissions',c,draft.value,prompt(),thread.state))}
- $('#open26').onclick=()=>{display(true);draft.focus()}
+ const extra=$('#options27'),more=$('#more27')
+ function options(on){extra.hidden=!on;more.setAttribute('aria-expanded',String(on))}
+ more.onclick=()=>options(extra.hidden)
+ root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!extra.hidden){options(false);more.focus()}})
+ extra.addEventListener('click',e=>{if(e.target.closest('#ideas26,#ask26'))options(false)})
+ $('#open26').onclick=()=>{options(false);display(true);draft.focus();if(innerWidth<761)root.querySelector('.notebook25').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})}
  $('#focus25').onclick=e=>{const on=root.classList.toggle('focus25');e.currentTarget.textContent=on?'Show coach':'Focus';draft.focus()}
  $('#fold25').onclick=()=>{display(false);$('#line25').focus()}
  $('#reset25').onclick=()=>{thread.entries=[];thread.state={};delete thread.version;$('.messages25').replaceChildren();root.classList.remove('active25');$('#reset25').hidden=true}
  $('#send25').onsubmit=e=>{
- e.preventDefault()
+ e.preventDefault();options(false)
  const field=$('#line25'),msg=field.value.trim()
  if(!msg){field.focus();return}
- if(wordsOf(msg).length>55&&!draft.value.trim()&&!msg.endsWith('?')){draft.value=msg;field.value='';draft.dispatchEvent(new Event('input'));check('Full review');return}
+ if(wordsOf(msg).length>55&&!draft.value.trim()&&!msg.endsWith('?')&&!/^(hi|can |could |help|how |i need|tell me|what |please )/i.test(msg)){draft.value=msg;field.value='';draft.dispatchEvent(new Event('input'));check('Full review');return}
  field.value=''
  if(draft.value.trim()&&!/deadline|admission|application (?:opens|closes)|essay prompts?|apply|write .*for me/i.test(msg)){
  if(/\b(opening|intro(?:duction)?|first (?:line|sentence|paragraph)|hook)\b/i.test(msg))return check('Opening')
@@ -4272,7 +4311,7 @@ function controls26({root,c,prompt,thread,key,draft,display,add,followUp,update}
  if(/\b(review|critique|feedback|evaluate)\b/i.test(msg))return check('Full review')
  }
  if(/^(review|check|critique)( my)?( draft| essay)?[.!]?$/i.test(msg)){check('Full review');return}
- const entry=coach25(msg,c,draft.value,prompt(),thread.state)
+ const entry=/^(hello|hey|hi|heya|help|start)[!?.\s]*$/i.test(msg)?{body:"Hi! Are you looking for a story, working on a draft, or figuring out an application?"}:coach25(msg,c,draft.value,prompt(),thread.state)
  add({body:msg,me:true})
  const art=add(entry)
  followUp(entry,art,msg)
@@ -4287,13 +4326,13 @@ function editor(){
  drafts['last'+schoolId]=questionIndex
  const prompts=c?.questions.map((q,i)=>q.draft?`<option value="${i}" ${i===questionIndex?'selected':''}>${esc(q.title)}</option>`:'').join('')||''
  const selected=selectedPrompt()
- return `<section class="atelier25 studio26">
+ return `<section class="atelier25 studio26 studio27">
  <div class="studioHead25"><h1>Essay <em>Studio</em></h1>
  <select hidden id="school" aria-label="College or application"><option value="">General essay</option>${essayColleges.map(u=>`<option value="${u.id}" ${schoolId===u.id?'selected':''}>${esc(u.name)}</option>`).join('')}</select>
- <button id="pick26" aria-haspopup="dialog">${icon('search',16)}<span>${esc(c?.name||'Choose a college or application')}</span><span aria-hidden="true">⌄</span></button>
+ 
  </div>
  <div class="workspace25">
- <section class="notebook25" aria-label="Draft editor">
+ <section class="notebook25" hidden aria-label="Draft editor">
  <div class="bar25"><h2>Your draft</h2><button id="focus25">Focus</button><button id="download">Download</button><button id="fold25" aria-label="Close draft">×</button></div>
  ${prompts?`<select id="question" aria-label="Essay prompt">${prompts}</select><p class="question26">${esc(selected.text)}</p>`:`<div class="cue26"><input id="custom26" type="text" aria-label="Custom essay prompt" placeholder="Paste a prompt (optional)"><input id="max" aria-label="Word limit" type="number" min="1" max="50000" placeholder="Word limit" value="${esc(drafts["max"+currentKey()]||'')}"></div>`}
  <button id="bring26" hidden>Copy my previous draft here ↘</button>
@@ -4302,16 +4341,17 @@ function editor(){
  <div class="bar25 review26"><select id="lens26" aria-label="Review focus"><option>Full review</option><option>Opening</option><option>Prompt fit</option><option>Ending</option><option>Trim</option></select><button id="review">Review draft ↗</button></div>
  </section>
  <section class="talk25" aria-label="Essay and admissions coach">
- <div class="context25"><h2>Writing <em>coach</em></h2><button id="open26">Open draft</button><button id="reset25" hidden>Clear chat</button></div>
- <div class="begin26">
- <p>Start with a question or review your draft for feedback on specific lines.</p>
- <button id="ideas26">Help me find a story <span>↗</span></button>
- <button id="ask26">${c?.items?'How do I apply to '+esc(c.short)+'?':'Choose a college for admissions advice'} <span>↗</span></button></div>
+ <div class="context25"><h2>Uni <em>AI</em></h2><button type="button" id="reset25" hidden>New chat</button></div>
  <div class="messages25" role="log" aria-label="Conversation" aria-live="polite"></div>
- <form id="send25"><textarea id="line25" rows="2" aria-label="Message the coach" placeholder="Ask about your essay or application…" maxlength="15000"></textarea>
- <div class="bar25"><button type="button" id="sources25" aria-expanded="false">${icon('book',16)} Sources</button><button type="button" id="ai25" hidden>Enable on-device AI</button><button type="submit" id="submit25" aria-label="Send message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button></div></form>
+ <form id="send25" aria-label="Ask Uni AI"><textarea id="line25" rows="2" aria-label="Message the coach" placeholder="Ask Uni AI about your essay or application…" maxlength="15000"></textarea>
+ <div class="bar25"><button type="button" id="pick26" aria-haspopup="dialog">${icon('search',16)}<span>${esc(c?.name||'College')}</span></button><button type="button" id="open26">${icon("pen",16)}Open draft</button><button type="button" id="more27" aria-expanded="false" aria-label="More options" aria-controls="options27">•••</button><button type="submit" id="submit25" aria-label="Send message"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></button></div></form>
+ <div id="options27" hidden>
+ <button type="button" id="sources25" aria-expanded="false">Sources</button>
+ <button type="button" id="ai25" hidden>Enable on-device AI</button>
+ <button id="ideas26">Find a story</button>
+ <button id="ask26">Application steps</button>
  <div id="library25" hidden><p>Local checks use writing patterns, length limits and the linked application guides. Optional device AI can suggest revisions. Confirm current requirements with the college.</p>${links(source25([c?.country,'yale','audio','video','examples','UK','Singapore'],c))}</div>
- <details class="external26"><summary>Get a second opinion in ChatGPT</summary><p>Copy your draft, prompt and review instructions. Remove personal details before pasting into another chat. Nothing is sent automatically.</p><button id="copy26">Copy review request</button></details>
+ <details class="external26"><summary>Copy a Uni AI review request</summary><p>Includes your draft, prompt and review instructions. Remove personal details before sharing.</p><button id="copy26">Copy review request</button></details></div>
  </section></div>
  <div class="privacy25">Drafts stay in this tab. Download a copy before you reload.</div></section>`
 }
@@ -4347,7 +4387,7 @@ function initEditor(){
  return art
  }
  for(const entry of thread.entries)add(entry,false)
- display(thread.open??true)
+ display(thread.open??(!!c&&params.has('n')))
  draft.value=drafts[key]||''
  function update(){
  drafts[key]=draft.value
@@ -4363,10 +4403,12 @@ function initEditor(){
  if($('#max'))$('#max').oninput=e=>{drafts["max"+key]=e.target.value;update()}
  const change=(newId,i)=>{
  const pending=thread.state.pending||($('#ask26').dataset.pending==='yes'?'Ask admissions':'')
+ const keepWriting=!panel.hidden
  if(draft.value.trim())drafts.previous26={key,text:draft.value}
  current25=newId
  history.replaceState({},'',routeUrl('essay',{id:newId,n:newId&&i!==undefined?String(i):''}))
  render()
+ if(keepWriting&&!pending)$('#open26').click()
  if(pending&&newId&&newId!=='common'){thread.state.pending='';$('#line25').value=pending;$('#send25').requestSubmit()}
  }
  $('#school').onchange=e=>change(e.target.value)
